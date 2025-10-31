@@ -1,6 +1,6 @@
 @props(['item'])
 <!-- Card -->
-<a href="#" class="p-4 flex gap-x-3 bg-white rounded-xl border border-gray-200 dark:border-neutral-700 hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus:bg-neutral-800" href="../../pro/workspace/talent-details.html">
+<div wire:sort:item="{{ $item->id }}" class="p-4 flex gap-x-3 bg-white rounded-xl border border-gray-200 dark:border-neutral-700 hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100 dark:bg-neutral-900 dark:hover:bg-neutral-800 dark:focus:bg-neutral-800">
     <div class="shrink-0">
         <div class="relative shrink-0">
             <img class="shrink-0 size-12 rounded-xl" src="{{ $item->avatar_url }}" alt="Avatar">
@@ -36,5 +36,5 @@
             </li>
         </ul>
     </div>
-</a>
+</div>
 <!-- End Card -->
