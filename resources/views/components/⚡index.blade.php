@@ -53,7 +53,9 @@ new class extends Component {
         </h1>
     </div>
 
+    @island(name: 'contacts')
     <!-- Contact list -->
     <x-contact.list/>
+    @endisland
 
 </div>
