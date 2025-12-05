@@ -1,42 +1,26 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Livewire\Component;
 
 new class extends Component {
 
+    public int $page = 1;
+
+    public function loadMore(): void
+    {
+        $this->page++;
+    }
+
     #[\Livewire\Attributes\Computed]
     public function getContacts(): Collection
     {
-        return \App\Models\User::get()
+        return User::query()
+            ->forPage($this->page, 8)
+            ->get()
             ->sortBy('order');
-    }
-
-    public function sortItem(\App\Models\User $user, int $position)
-    {
-        $oldPosition = $user->order;
-        $newPosition = $position + 1;
-
-        // update new position
-        $user->update(['order' => $newPosition]);
-
-        // other items
-        $query = \App\Models\User::query()
-            ->where('id', '!=', $user->id);
-
-        when($newPosition < $oldPosition,
-
-            // moving up
-            fn() => $query
-                ->whereBetween('order', [$newPosition, $oldPosition - 1])
-                ->increment('order'),
-
-            // moving down
-            fn() => $query
-                ->whereBetween('order', [$oldPosition + 1, $newPosition])
-                ->decrement('order')
-        );
     }
 };
 ?>
@@ -53,9 +37,15 @@ new class extends Component {
         </h1>
     </div>
 
-    @island(name: 'contacts')
-    <!-- Contact list -->
-    <x-contact.list/>
-    @endisland
+    <div x-ref="loadMore" wire:click="loadMore()" wire:island.append="contacts"></div>
+
+    <div>
+        @island(name: 'contacts')
+        <!-- Contact list -->
+        <x-contact.list/>
+        @endisland
+    </div>
+
+    <div x-intersect="$refs.loadMore.click()"></div>
 
 </div>

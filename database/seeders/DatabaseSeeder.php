@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = User::factory(40)->create();
+        $users = User::factory(4000)->create();
 
         $users->each(function ($user) {
             $user->update(['order' => $user->id]);

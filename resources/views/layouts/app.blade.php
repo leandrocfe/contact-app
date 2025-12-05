@@ -12,7 +12,7 @@
     <body class="antialiased bg-white dark:bg-neutral-950">
 
         {{ $slot }}
-        @livewireScripts
+        @livewireScriptConfig
 
         @vite(['resources/js/app.js'])
     </body>
